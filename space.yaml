@@ -1,0 +1,9 @@
+id: scheduling-public
+title: "Scheduling (public packs)"
+category: enterprise
+category_title: "Enterprise & templates"
+visibility: public-approved
+owner: waleed
+description: "Public packs from the scheduling space: 3 complete public packs."
+license: MIT
+env: []

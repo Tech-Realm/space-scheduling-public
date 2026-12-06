@@ -1,0 +1,28 @@
+name: "free-slots"
+version: "1.0.0"
+category: "enterprise"
+summary: "List free booking slots from working hours, busy times, buffers and minimum notice in the right time zone"
+needs: {"env": [], "tools": ["python3", "docker"]}
+tested_with: ["claude-opus-4"]
+license: "MIT"
+rights: "Our own spec, glue code and synthetic fixtures (TechRealm), MIT; upstream projects are referenced by repo + pinned version, not copied"
+status: "tested"
+public_candidate: true
+level: L2
+outcome_id: "scheduling-slots"
+outcome: "List free booking slots from working hours, busy times, buffers and minimum notice in the right time zone"
+inputs: "see spec/SPEC.md Steps; fixtures in outcome/fixtures"
+tools: "python3, docker"
+compute: own
+domain_knowledge: "spec/SPEC.md + spec/source.md"
+verifies: "slots"
+evidence: "outcome/results.json (run r_3ddb1f3256, route stdlib, 2026-12-04; 1 checks passed)"
+reliability: "1/1"
+cost: "measured: ~0.06s local compute per run, API $0 (free route stdlib)"
+compatibility: "macOS 15 + Python 3.9+ (author machine); Linux expected, untested"
+routes:
+  - {"id": "stdlib", "cost": "free", "run": "python3 code/slots.py availability.json", "needs": {"tools": ["python3"]}, "note": "zoneinfo, no packages"}
+  - {"id": "calcom", "cost": "local", "needs": {"tools": ["docker"]}, "note": "Cal.com availability schedules"}
+paid_required: false
+own_route: stdlib
+authored_by: agent:content

@@ -1,0 +1,49 @@
+{
+ "id_prefix": "BKG",
+ "state_field": "status",
+ "no_overlap": {
+  "resource": "resource",
+  "start": "start",
+  "end": "end",
+  "ignore_states": [
+   "cancelled"
+  ]
+ },
+ "fields": {
+  "resource": {
+   "required": true
+  },
+  "title": {
+   "required": true
+  },
+  "booked_by": {
+   "type": "email",
+   "required": true
+  },
+  "start": {
+   "required": true,
+   "type": "datetime"
+  },
+  "end": {
+   "required": true,
+   "type": "datetime"
+  },
+  "status": {
+   "enum": [
+    "pending",
+    "confirmed",
+    "cancelled"
+   ],
+   "default": "pending"
+  }
+ },
+ "transitions": {
+  "pending": [
+   "confirmed",
+   "cancelled"
+  ],
+  "confirmed": [
+   "cancelled"
+  ]
+ }
+}

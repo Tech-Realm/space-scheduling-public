@@ -1,0 +1,95 @@
+{
+ "steps": [
+  {
+   "op": "create",
+   "as": "b1",
+   "record": {
+    "resource": "team-calls",
+    "title": "Intro call",
+    "booked_by": "x@example.com",
+    "start": "2026-12-08T10:00",
+    "end": "2026-12-08T10:30"
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "resource": "team-calls",
+    "title": "Clash",
+    "booked_by": "y@example.com",
+    "start": "2026-12-08T10:15",
+    "end": "2026-12-08T10:45"
+   },
+   "expect_error": "overlaps"
+  },
+  {
+   "op": "create",
+   "as": "b2",
+   "record": {
+    "resource": "team-calls",
+    "title": "Back to back",
+    "booked_by": "y@example.com",
+    "start": "2026-12-08T10:30",
+    "end": "2026-12-08T11:00"
+   }
+  },
+  {
+   "op": "create",
+   "record": {
+    "resource": "team-calls",
+    "title": "Backwards",
+    "booked_by": "y@example.com",
+    "start": "2026-12-08T12:00",
+    "end": "2026-12-08T11:00"
+   },
+   "expect_error": "end must be after start"
+  },
+  {
+   "op": "move",
+   "id": "$b1",
+   "to": "confirmed"
+  },
+  {
+   "op": "move",
+   "id": "$b2",
+   "to": "cancelled"
+  },
+  {
+   "op": "create",
+   "as": "b3",
+   "record": {
+    "resource": "team-calls",
+    "title": "Rebooked slot",
+    "booked_by": "z@example.com",
+    "start": "2026-12-08T10:30",
+    "end": "2026-12-08T11:00"
+   }
+  },
+  {
+   "op": "move",
+   "id": "$b3",
+   "to": "confirmed"
+  },
+  {
+   "op": "metric",
+   "name": "ics",
+   "args": {
+    "where": {
+     "status": "confirmed"
+    },
+    "out": "bookings.ics"
+   },
+   "expect": {
+    "events": 2
+   }
+  },
+  {
+   "op": "export",
+   "format": "csv",
+   "file": "bookings.csv",
+   "expect": {
+    "rows": 3
+   }
+  }
+ ]
+}

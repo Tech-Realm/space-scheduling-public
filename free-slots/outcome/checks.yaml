@@ -1,0 +1,4 @@
+checks:
+  - {"name": "slots", "run": "python3 code/slots.py selftest outcome/fixtures/availability.json outcome/fixtures/expected.json", "expect_stdout": "SLOTS OK"}
+rubric:
+  - "The outcome works for a real user: List free booking slots from working hours, busy times, buffers and minimum notice in the right time zone"
