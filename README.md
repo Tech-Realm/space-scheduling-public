@@ -9,8 +9,7 @@
 
 | Pack | Version | Summary | Keys (env names) | Checks |
 |---|---|---|---|---|
-| [booking-without-double-booking](booking-without-double-booking/) | 1.0.0 | Take bookings for a person or room with no double-booking, then export confirmed ones to .ics and CSV | - | L2 test-verified · 2/2 via stdlib-reference · reliability 7/7 |
-| [free-slots](free-slots/) | 1.0.0 | List free booking slots from working hours, busy times, buffers and minimum notice in the right time zone | - | L2 test-verified · 1/1 via stdlib · reliability 7/7 |
+| [scheduling-toolkit](scheduling-toolkit/) | 1.0.0 | 2 small scheduling tools in one pack, each with its own spec, fixture and check: booking-without-double-booking, free-slots. | - | L1 executed · 3/3 via local · reliability 1/1 |
 
 Keys this space uses (names only; values stay in each user's vault): none
 

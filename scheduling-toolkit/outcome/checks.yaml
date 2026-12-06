@@ -1,0 +1,6 @@
+checks:
+  - {"name": "booking-without-double-booking.reference-flow", "run": "cd tools/booking-without-double-booking && { python3 code/refflow.py scenario code/schema.json outcome/fixtures/scenario.json --out outcome/out ; }", "expect_stdout": "FLOW OK"}
+  - {"name": "booking-without-double-booking.export-readable", "run": "cd tools/booking-without-double-booking && { python3 -c \"import glob,os;fs=glob.glob('outcome/out/*.csv')+glob.glob('outcome/out/*.json');assert fs and all(os.path.getsize(f)>20 for f in fs);print('EXPORTS',len(fs))\" ; }", "expect_regex": "EXPORTS [1-9]"}
+  - {"name": "free-slots.slots", "run": "cd tools/free-slots && { python3 code/slots.py selftest outcome/fixtures/availability.json outcome/fixtures/expected.json ; }", "expect_stdout": "SLOTS OK"}
+rubric:
+  - "Each tool's result is correct on a file of your own."
